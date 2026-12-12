@@ -942,223 +942,180 @@
 }
 
 @media (max-width: 900px) {
-  .ppt-session-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .ppt-deck-shell {
+    padding: 0 10px;
+    margin: 8px auto 20px;
   }
-}
 
-@media (max-width: 640px) {
+  .ppt-topbar {
+    gap: 10px;
+  }
+
+  .ppt-brand strong {
+    font-size: 0.92rem;
+  }
+
+  .ppt-brand span {
+    display: none;
+  }
+
+  .ppt-brand i {
+    padding: 8px;
+    font-size: 21px;
+  }
+
+  .ppt-topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .ppt-score-pill,
+  .ppt-close-btn,
+  .ppt-fullscreen-btn {
+    font-size: 0.78rem;
+    padding: 8px 10px;
+  }
+
   .ppt-session-tabs {
-    grid-template-columns: 1fr;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .ppt-session-tab {
+    flex: 0 0 70%;
+    scroll-snap-align: start;
+  }
+
+  .ppt-stage {
+    border-radius: 16px;
   }
 
   .ppt-slide {
-    padding: 22px 18px;
-    min-height: 400px;
+    min-height: 58vh;
+    height: auto;
+    padding: 18px 16px;
+    overflow-y: auto;
   }
 
-  .ppt-options-grid {
-    grid-template-columns: 1fr;
+  .ppt-slide-header {
+    margin-bottom: 12px;
   }
-}
 
-/* ===== UJIAN 30 SOAL PENUH LAYAR, TUKAR LEMBAR, & KOREKSI 1-1 ===== */
-.ppt-exam-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
+  .ppt-tag {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+  }
 
-.ppt-exam-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
+  .ppt-counter {
+    padding: 7px 10px;
+    font-size: 0.78rem;
+  }
 
-.ppt-exam-timer {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 24px;
-  border-radius: 999px;
-  background: #0f294a;
-  color: #ffffff;
-  font-size: 2rem;
-  font-weight: 900;
-}
+  .ppt-cover-body h2,
+  .ppt-content-body h2,
+  .ppt-question {
+    font-size: clamp(1.55rem, 7vw, 2.2rem);
+  }
 
-.ppt-exam-btns {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
+  .ppt-subtitle {
+    font-size: 1.05rem;
+  }
 
-.ppt-exam-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
+  .ppt-points {
+    gap: 8px;
+  }
 
-.ppt-exam-card {
-  background: rgba(255, 255, 255, 0.96);
-  border: 2.5px solid #cbd9ec;
-  border-radius: 16px;
-  padding: 16px 20px;
-}
+  .ppt-points li,
+  .ppt-option-btn {
+    font-size: 1rem;
+    padding: 12px 14px;
+  }
 
-.ppt-exam-q {
-  font-size: 1.85rem;
-  font-weight: 900;
-  color: #0f294a;
-  margin-bottom: 10px;
-}
+  .ppt-controls {
+    margin-top: 10px;
+  }
 
-.ppt-exam-q span {
-  color: var(--ppt-accent, #005cb9);
-}
+  .ppt-controls .ppt-nav-btn {
+    padding: 9px 10px;
+    font-size: 0.78rem;
+  }
 
-.ppt-exam-opts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 14px;
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: #1e3554;
-}
+  .ppt-fullscreen-wrap:fullscreen {
+    width: 100vw;
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    background: #f4f8ff;
+  }
 
-.ppt-swap-screen {
-  text-align: center;
-  padding: 40px 20px;
-  margin: auto 0;
-}
+  .ppt-fullscreen-wrap:fullscreen .ppt-stage {
+    width: min(100%, calc((100dvh - 70px) * 16 / 9));
+    max-height: calc(100dvh - 70px);
+    aspect-ratio: 16 / 9;
+    margin: auto;
+  }
 
-.ppt-swap-icon {
-  font-size: 4.5rem;
-  margin-bottom: 10px;
-  animation: pptCelebrateTitle 0.8s ease infinite alternate;
-}
+  .ppt-fullscreen-wrap:fullscreen .ppt-slide {
+    height: calc(100% - 5px);
+    min-height: 0;
+    padding: clamp(14px, 2.4vh, 28px) clamp(18px, 3vw, 48px);
+  }
 
-.ppt-swap-screen h2 {
-  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
-  font-weight: 900;
-  color: #b91c1c;
-  margin: 0 0 12px;
-}
-
-.ppt-swap-screen p {
-  font-size: 1.5rem;
-  color: #0f294a;
-  max-width: 760px;
-  margin: 0 auto 28px;
-}
-
-.ppt-swap-start-btn {
-  font-size: 1.25rem;
-  padding: 14px 26px;
-}
-
-.ppt-review-screen {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  animation: pptZoomRocket 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-.ppt-review-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.ppt-review-no {
-  padding: 8px 18px;
-  border-radius: 999px;
-  background: #0f294a;
-  color: #ffffff;
-  font-size: 1.25rem;
-  font-weight: 900;
-}
-
-.ppt-review-question {
-  font-size: clamp(3rem, 5.5vw, 4.6rem);
-  font-weight: 900;
-  color: #0f294a;
-  margin: 0;
-}
-
-.ppt-review-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.ppt-review-opt {
-  padding: 24px 30px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.96);
-  border: 2.5px solid #cbd9ec;
-  font-size: 2.2rem;
-  font-weight: 900;
-  color: #0f294a;
-}
-
-.ppt-review-opt.is-ans {
-  background: #dcfce7;
-  border-color: #16a34a;
-  color: #14532d;
-  transform: scale(1.02);
-}
-
-.ppt-reveal-big-btn {
-  align-self: flex-start;
-  font-size: 1.25rem;
-  padding: 14px 24px;
-}
-
-.ppt-review-answer-box {
-  padding: 18px 24px;
-  border-radius: 16px;
-  background: #dcfce7;
-  border: 2px solid #16a34a;
-}
-
-.ppt-review-answer-big {
-  font-size: 2.4rem;
-  font-weight: 900;
-  color: #14532d;
-  margin-bottom: 8px;
-}
-
-.ppt-review-fast {
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: #166534;
-}
-
-.ppt-review-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-@media (max-width: 1100px) {
-  .ppt-exam-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .ppt-fullscreen-wrap:fullscreen .ppt-controls {
+    margin-top: 6px;
   }
 }
 
-@media (max-width: 640px) {
-  .ppt-exam-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 900px) and (orientation: portrait) {
+  .ppt-fullscreen-wrap:fullscreen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .ppt-review-options {
-    grid-template-columns: 1fr;
+  .ppt-fullscreen-wrap:fullscreen .ppt-stage,
+  .ppt-fullscreen-wrap:fullscreen .ppt-controls {
+    display: none;
+  }
+
+  .ppt-fullscreen-wrap:fullscreen .ppt-rotate-notice {
+    display: flex;
+    width: min(84vw, 420px);
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    padding: 28px 20px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 2px solid #bfdbfe;
+    box-shadow: 0 18px 50px rgba(15, 41, 74, 0.16);
+  }
+
+  .ppt-rotate-notice i {
+    font-size: 3.2rem;
+    color: var(--ppt-accent, #005cb9);
+  }
+
+  .ppt-rotate-notice strong {
+    font-size: 1.2rem;
+    color: #0f294a;
+  }
+
+  .ppt-rotate-notice span {
+    color: #64748b;
+  }
+
+  .ppt-rotate-notice button {
+    margin-top: 4px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--ppt-accent, #005cb9);
+    color: #ffffff;
+    padding: 11px 16px;
+    font-weight: 800;
   }
 }

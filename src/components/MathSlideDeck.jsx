@@ -18,6 +18,7 @@ export default function MathSlideDeck({ onClose }) {
   const [examRunning, setExamRunning] = useState(false);
   const [reviewIdx, setReviewIdx] = useState(0);
   const [showReviewAns, setShowReviewAns] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const stageRef = useRef(null);
 
   const session = MATH_SD_SESSIONS[activeSessionIndex];
@@ -102,13 +103,57 @@ export default function MathSlideDeck({ onClose }) {
     }
   };
 
-  const handleToggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      stageRef.current?.requestFullscreen?.();
-    } else {
-      document.exitFullscreen?.();
+  const lockLandscape = () => {
+    try {
+      if (screen.orientation?.lock) {
+        screen.orientation.lock('landscape').catch(() => {});
+      }
+    } catch (_) {
+      // Browser tidak mendukung orientasi — fallback CSS portrait akan tampil.
     }
   };
+
+  const handleToggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await stageRef.current?.requestFullscreen?.();
+        if (window.matchMedia('(max-width: 900px)').matches) lockLandscape();
+      } else {
+        await document.exitFullscreen?.();
+      }
+    } catch (_) {
+      // Beberapa browser memerlukan gesture/menolak API fullscreen.
+    }
+  };
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      const active = document.fullscreenElement === stageRef.current;
+      setIsFullscreen(active);
+      if (!active && screen.orientation?.unlock) {
+        screen.orientation.unlock();
+      }
+    };
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
+
+  useEffect(() => {
+    if (isFullscreen) {
+      const lockOrientation = async () => {
+        try {
+          await screen.orientation.lock('landscape');
+        } catch (err) {
+          console.warn('Failed to lock orientation:', err);
+        }
+      };
+      lockOrientation();
+
+      return () => {
+        screen.orientation.unlock();
+      };
+    }
+  }, [isFullscreen]);
 
   return (
     <section
@@ -154,7 +199,13 @@ export default function MathSlideDeck({ onClose }) {
         ))}
       </div>
 
-      <div className="ppt-fullscreen-wrap" ref={stageRef}>
+      <div className={`ppt-fullscreen-wrap ${isFullscreen ? 'is-fullscreen' : ''}`} ref={stageRef}>
+        <div className="ppt-rotate-notice" role="status">
+          <i className="ri-smartphone-line" />
+          <strong>Putar HP ke posisi landscape</strong>
+          <span>Mode horizontal membuat PPT lebih besar dan mudah dibaca.</span>
+          <button type="button" onClick={lockLandscape}>Putar Otomatis</button>
+        </div>
         <div className="ppt-stage">
           <div className="ppt-doodles" aria-hidden="true">
             <span className="ppt-cloud ppt-cloud--1">☁️</span>
